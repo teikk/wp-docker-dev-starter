@@ -8,6 +8,7 @@ public/content/languages
 public/content/plugins/*
 public/content/themes/*
 *.log
+node_modules/
 
 !public/content/mu-plugins
 !public/content/plugins/.gitkeep
