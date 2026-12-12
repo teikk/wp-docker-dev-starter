@@ -1,0 +1,17 @@
+version: '3'
+
+tasks:
+  default:
+    desc: Build prod image
+    cmds:
+      - docker build --no-cache --target php_prod --tag ${DOCKER_REGISTRY}/wordpress_app:latest .
+      - docker build --no-cache --target nginx_prod --tag ${DOCKER_REGISTRY}/wordpress_nginx:latest .
+
+  release:
+    desc: Tag and push images to registry
+    deps: ['default']
+    cmds:
+      - docker tag ${DOCKER_REGISTRY}/wordpress_app:latest ${DOCKER_REGISTRY}/wordpress_app:${BUILD_TAG}
+      - docker push ${DOCKER_REGISTRY}/wordpress_app:${BUILD_TAG}
+      - docker tag ${DOCKER_REGISTRY}/wordpress_nginx:latest ${DOCKER_REGISTRY}/nginx_app:${BUILD_TAG}
+      - docker push ${DOCKER_REGISTRY}/wordpress_nginx:${BUILD_TAG}
