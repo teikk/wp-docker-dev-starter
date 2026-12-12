@@ -17,8 +17,9 @@
     "require": {
         "composer/installers": "^2.3",
         "roots/wordpress-core-installer": "^3.0",
-        "roots/wordpress-no-content": "^6.9",
-        "roots/acorn": "^6.0"
+        "roots/wordpress-no-content": "^7.2",
+        "oscarotero/env": "^2.1",
+        "vlucas/phpdotenv": "^5.8"
     },
     "config": {
         "optimize-autoloader": true,

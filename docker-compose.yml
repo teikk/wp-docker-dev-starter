@@ -22,11 +22,6 @@ services:
         - GID=${GID:-1337}
     volumes:
       - ./:/opt/app/
-    environment:
-      DB_DATABASE: ${DB_DATABASE:-dbname}
-      DB_USERNAME: ${DB_USERNAME:-dbuser}
-      DB_PASSWORD: ${DB_PASSWORD:-dbpass}
-      DB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-dbpass}
 
   db:
     image: mariadb:latest
