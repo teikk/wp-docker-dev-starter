@@ -10,12 +10,12 @@ services:
     ports:
       - "${APP_WEB_PORT:-80}:80"
     volumes:
-      - ./public:/opt/app/public
+      - ./:/opt/app/
 
   php:
     build: 
       context: .
-      target: php_base
+      target: php_dev
       dockerfile: ./Dockerfile
       args:
         - UID=${UID:-1337}
