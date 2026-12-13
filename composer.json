@@ -9,6 +9,11 @@
     ],
     "repositories":[
         {
+            "name": "acf-pro",
+            "type": "composer",
+            "url": "https://connect.advancedcustomfields.com"
+        },
+        {
             "name": "wp-packages",
             "type": "composer",
             "url": "https://repo.wp-packages.org"
