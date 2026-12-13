@@ -27,9 +27,11 @@ tasks:
 
   shell:
     desc: Enter cli of local container
+    vars:
+      CMD: '{{ .CMD | default .CLI_ARGS }}'
     cmds:
       - docker-compose up -d php
-      - docker-compose exec php sh {{ if .CLI_ARGS }} -c "{{ .CLI_ARGS }}"{{ end }}
+      - docker-compose exec php sh {{ if .CMD }} -c "{{ .CMD }}"{{ end }}
 
   setup:
     desc: Setup environment for work
