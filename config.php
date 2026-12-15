@@ -13,7 +13,7 @@ $repository = RepositoryBuilder::createWithNoAdapters()
     ->immutable()
     ->make();
 
-$dotenv = Dotenv::create($repository, __DIR__, ['.env', '.env.local'], false);
+$dotenv = Dotenv::create($repository, __DIR__, ['.env'], false);
 $dotenv->load();
 
 $dotenv->required([
