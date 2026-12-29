@@ -2,7 +2,14 @@ version: '3'
 
 dotenv: ['.env']
 
+includes:
+  build:
+    taskfile: ./Taskfile.build.yml
+
 tasks:
+  default:
+    deps: [shell]
+
   start:
     desc: Start docker containers
     cmds:
@@ -18,11 +25,13 @@ tasks:
     cmds: 
       - docker-compose down -v
 
-  bash:
+  shell:
     desc: Enter cli of local container
+    vars:
+      CMD: '{{ .CMD | default .CLI_ARGS }}'
     cmds:
       - docker-compose up -d php
-      - docker-compose exec php sh
+      - docker-compose exec php sh {{ if .CMD }} -c "{{ .CMD }}"{{ end }}
 
   setup:
     desc: Setup environment for work
@@ -32,14 +41,3 @@ tasks:
       - sed -i "s/{gid}/${GID}/g" ./.env
       - docker-compose up --force-recreate --always-recreate-deps -d --remove-orphans --build
       - docker-compose exec php sh -c "composer install"
-
-  build:
-    desc: Build image
-    cmds:
-      - docker build --no-cache --target production --tag ${DOCKER_REGISTRY}/wordpress_production:latest .
-
-  push:
-    desc: Push image
-    cmds:
-      - docker tag ${DOCKER_REGISTRY}/wordpress_production:latest ${DOCKER_REGISTRY}/wordpress_production:${BUILD_TAG}
-      - docker push ${DOCKER_REGISTRY}/wordpress_production:${BUILD_TAG}

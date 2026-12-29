@@ -1,0 +1,21 @@
+version: '3'
+
+tasks:
+  php:
+    desc: Build PHP app image
+    cmds:
+      - docker build --no-cache --target php_prod --tag ${DOCKER_REGISTRY}/php_app:latest .
+
+  nginx:
+    desc: Build NGINX image
+    cmds:
+      - docker build --no-cache --target nginx_prod --tag ${DOCKER_REGISTRY}/nginx_app:latest .
+
+
+  release:
+    desc: Tag and push images to registry
+    cmds:
+      - docker tag ${DOCKER_REGISTRY}/php_app:latest ${DOCKER_REGISTRY}/php_app:${BUILD_TAG}
+      - docker push ${DOCKER_REGISTRY}/php_app:${BUILD_TAG}
+      - docker tag ${DOCKER_REGISTRY}/nginx_app:latest ${DOCKER_REGISTRY}/nginx_app:${BUILD_TAG}
+      - docker push ${DOCKER_REGISTRY}/nginx_app:${BUILD_TAG}
