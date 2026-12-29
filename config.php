@@ -58,6 +58,7 @@ define('WP_DEFAULT_THEME', env('THEME_NAME'));
  */
 $publicDir = __DIR__ . '/public';
 
+define('DISABLE_WP_CRON', true);
 define('WP_HOME', env('WP_HOME'));
 define('WP_SITEURL', env('WP_SITEURL'));
 

@@ -1,0 +1,1 @@
+* * * * * cd /opt/app && wp cron event run --due-now
